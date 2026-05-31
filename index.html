@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Học Tập - Bài 6: Dân Số Việt Nam</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- MathJax for LaTeX support -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --dark-blue: #0f172a;
+            --main-blue: #1e3a8a;
+            --dark-yellow: #d97706;
+            --dark-pink: #be185d;
+            --light-bg: #f8fafc;
+            --text-main: #334155;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--dark-blue), var(--main-blue));
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Decorative background elements */
+        .bg-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .shape-1 { width: 300px; height: 300px; background: var(--dark-pink); top: -100px; left: -100px; }
+        .shape-2 { width: 400px; height: 400px; background: var(--dark-yellow); bottom: -150px; right: -100px; }
+        .shape-3 { width: 200px; height: 200px; background: #fff; top: 40%; left: 10%; }
+
+        header {
+            text-align: center;
+            padding: 2rem 1rem 1rem 1rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Baloo 2', cursive;
+            color: var(--white);
+            font-size: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.3;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .screen {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.5s forwards;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Form Elements */
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--main-blue);
+            font-size: 1.1rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            background-color: var(--light-bg);
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--dark-pink);
+            background-color: var(--white);
+            box-shadow: 0 0 0 4px rgba(190, 24, 93, 0.1);
+        }
+
+        /* Buttons */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--white);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-start { background-color: var(--dark-pink); max-width: 100%; }
+        .btn-prev { background-color: var(--dark-yellow); }
+        .btn-next { background-color: var(--main-blue); }
+        .btn-submit { background-color: var(--dark-pink); }
+
+        .btn:disabled {
+            background-color: #cbd5e1;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Quiz specific styles */
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--dark-pink);
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 10px;
+        }
+
+        .question-text {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--main-blue);
+            margin-bottom: 2rem;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        /* Result Screen */
+        .success-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            display: block;
+            text-align: center;
+        }
+        
+        .result-title {
+            font-family: 'Baloo 2', cursive;
+            font-size: 2.2rem;
+            color: var(--dark-pink);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .result-message {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Smooth transition for question content */
+        .fade-content {
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.6rem; }
+            .card { padding: 1.5rem; border-radius: 20px; }
+            .question-text { font-size: 1.2rem; }
+            .btn { font-size: 1.1rem; padding: 0.8rem 1rem; }
+            .btn-container { gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Decorative Shapes -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <header>
+        <h1>PHIẾU HỌC TẬP TƯƠNG TÁC<br>BÀI 6: DÂN SỐ VIỆT NAM</h1>
+    </header>
+
+    <div class="container">
+        <!-- SCREEN 1: START -->
+        <div id="screen-start" class="card screen active">
+            <h2 style="font-family: 'Baloo 2'; color: var(--main-blue); text-align: center; font-size: 1.8rem; margin-bottom: 1.5rem;">Thông tin học sinh</h2>
+            
+            <div class="input-group">
+                <label for="student-name">Họ và tên của em:</label>
+                <input type="text" id="student-name" placeholder="Nhập họ và tên..." autocomplete="off">
+            </div>
+            
+            <div class="input-group">
+                <label for="student-class">Lớp:</label>
+                <input type="text" id="student-class" placeholder="Nhập tên lớp..." autocomplete="off">
+            </div>
+
+            <div class="btn-container">
+                <button class="btn btn-start" onclick="startQuiz()">Bắt đầu làm bài</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: QUIZ -->
+        <div id="screen-quiz" class="card screen">
+            <div class="progress-bar-container">
+                <div id="progress" class="progress-bar"></div>
+            </div>
+
+            <div id="question-container" class="fade-content">
+                <div class="question-text" id="question-text">
+                    Đang tải câu hỏi...
+                </div>
+                
+                <div class="input-group">
+                    <input type="text" id="answer-input" placeholder="Nhập câu trả lời của em vào đây..." autocomplete="off">
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn btn-prev" id="btn-prev" onclick="prevQuestion()">Câu trước</button>
+                <button class="btn btn-next" id="btn-next" onclick="nextQuestion()">Câu tiếp theo</button>
+                <button class="btn btn-submit" id="btn-submit" onclick="submitQuiz()" style="display: none;">Nộp bài</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: RESULT -->
+        <div id="screen-result" class="card screen">
+            <span class="success-icon">🎉</span>
+            <h2 class="result-title">Hoàn thành xuất sắc!</h2>
+            <p class="result-message" id="result-user-name">Chúc mừng em đã hoàn thành phiếu học tập.</p>
+            <p class="result-message" style="margin-top: 1rem; font-weight: bold; color: var(--main-blue);">Dữ liệu của em đã được nộp thành công!</p>
+        </div>
+    </div>
+
+    <footer>
+        Thiết kế dành cho học sinh THPT Việt Nam
+    </footer>
+
+    <script>
+        // Data: 40 questions and answers (Answers used for background grading)
+        const quizData = [
+            { q: "Năm 2021 dân số Việt Nam khoảng bao nhiêu triệu người?", a: "98,5 triệu người" },
+            { q: "Việt Nam đứng thứ mấy thế giới về quy mô dân số năm 2021?", a: "Thứ 15 thế giới" },
+            { q: "Dân số Việt Nam tăng thêm khoảng bao nhiêu triệu người từ năm 1979 đến 2021?", a: "Khoảng 46 triệu người" },
+            { q: "Tỉ lệ gia tăng dân số của nước ta hiện nay có xu hướng như thế nào?", a: "Có xu hướng giảm chậm lại" },
+            { q: "Dân số đông tạo điều kiện thuận lợi cho ngành nào phát triển?", a: "Văn hóa, dịch vụ, lao động, kinh tế" },
+            { q: "Gia tăng dân số nhanh gây khó khăn gì?", a: "Áp lực lên kinh tế – xã hội" },
+            { q: "Tỉnh/thành phố em sống có dân số đông hay ít?", a: "Tự luận" },
+            { q: "Theo em, dân số đông mang lại lợi ích gì?", a: "Nguồn lao động dồi dào" },
+            { q: "Dân số tăng nhanh ảnh hưởng như thế nào đến môi trường?", a: "Ô nhiễm môi trường" },
+            { q: "Hãy nêu một biện pháp hạn chế gia tăng dân số quá nhanh.", a: "Kế hoạch hóa gia đình" },
+            { q: "Cơ cấu dân số theo giới tính của nước ta hiện nay như thế nào?", a: "Khá cân bằng" },
+            { q: "Tỉ lệ nam và nữ năm 2021 là bao nhiêu?", a: "Nam 49,84%; nữ 50,16%" },
+            { q: "Mất cân bằng giới tính xảy ra ở nhóm tuổi nào?", a: "Trẻ sơ sinh" },
+            { q: "Năm 2021 cứ 100 bé gái thì có khoảng bao nhiêu bé trai?", a: "112 bé trai" },
+            { q: "Việt Nam đang có cơ cấu dân số gì?", a: "Cơ cấu dân số vàng" },
+            { q: "Xu hướng thay đổi của cơ cấu dân số theo tuổi là gì?", a: "Giảm trẻ em, tăng người cao tuổi" },
+            { q: "Dân số vàng tạo thuận lợi gì?", a: "Nguồn lao động dồi dào" },
+            { q: "Nước ta có bao nhiêu dân tộc anh em?", a: "54 dân tộc" },
+            { q: "Dân tộc nào chiếm số dân đông nhất?", a: "Dân tộc Kinh" },
+            { q: "Trình độ học vấn của người dân Việt Nam hiện nay như thế nào?", a: "Ngày càng nâng cao" },
+            { q: "Mật độ dân số trung bình của Việt Nam năm 2021 là bao nhiêu?", a: "297 người/km²" },
+            { q: "Mật độ dân số nước ta cao gấp khoảng bao nhiêu lần trung bình thế giới?", a: "Gấp khoảng 5 lần" },
+            { q: "Khu vực nào có mật độ dân số cao nhất?", a: "Đồng bằng sông Hồng" },
+            { q: "Khu vực nào có mật độ dân số thấp nhất?", a: "Tây Nguyên" },
+            { q: "Dân cư nước ta phân bố như thế nào giữa thành thị và nông thôn?", a: "Chủ yếu ở nông thôn" },
+            { q: "Tỉ lệ dân nông thôn năm 2021 là bao nhiêu?", a: "62,9%" },
+            { q: "Tỉ lệ dân thành thị năm 2021 là bao nhiêu?", a: "37,1%" },
+            { q: "Vì sao dân cư phân bố không đều?", a: "Do điều kiện tự nhiên và kinh tế khác nhau" },
+            { q: "Nguồn lao động nước ta có đặc điểm gì?", a: "Dồi dào và trẻ" },
+            { q: "Dân số đông giúp mở rộng điều gì?", a: "Thị trường tiêu thụ" },
+            { q: "Cơ cấu dân số vàng có lợi gì cho phát triển kinh tế?", a: "Tăng nguồn lao động" },
+            { q: "Chất lượng cuộc sống dân cư hiện nay có xu hướng như thế nào?", a: "Ngày càng nâng cao" },
+            { q: "Gia tăng dân số nhanh gây sức ép lên lĩnh vực nào?", a: "Giáo dục, y tế, việc làm" },
+            { q: "Số lượng người cao tuổi tăng gây khó khăn gì?", a: "Tăng chi phí an sinh xã hội" },
+            { q: "Phân bố dân cư chưa hợp lí gây hậu quả gì?", a: "Khó phát triển kinh tế" },
+            { q: "Dân số đông gây ảnh hưởng như thế nào đến tài nguyên thiên nhiên?", a: "Khai thác quá mức tài nguyên" },
+            { q: "Một mục tiêu quan trọng của chiến lược dân số là gì?", a: "Duy trì mức sinh hợp lí" },
+            { q: "Nhà nước hướng tới điều gì về giới tính khi sinh?", a: "Cân bằng giới tính khi sinh" },
+            { q: "Nhà nước thực hiện giải pháp gì để nâng cao chất lượng dân số?", a: "Chăm sóc sức khỏe và giáo dục" },
+            { q: "Hãy nêu một giải pháp thực hiện chiến lược dân số Việt Nam.", a: "Tuyên truyền dân số và kế hoạch hóa gia đình" }
+        ];
+
+        // State Variables
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(quizData.length).fill("");
+        let studentInfo = { name: "", class: "" };
+        let hiddenScore = 0;
+
+        // DOM Elements
+        const screenStart = document.getElementById('screen-start');
+        const screenQuiz = document.getElementById('screen-quiz');
+        const screenResult = document.getElementById('screen-result');
+        
+        const inputName = document.getElementById('student-name');
+        const inputClass = document.getElementById('student-class');
+        
+        const questionText = document.getElementById('question-text');
+        const answerInput = document.getElementById('answer-input');
+        const progressBar = document.getElementById('progress');
+        const questionContainer = document.getElementById('question-container');
+        
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const btnSubmit = document.getElementById('btn-submit');
+
+        // Functions
+        function startQuiz() {
+            const name = inputName.value.trim();
+            const className = inputClass.value.trim();
+
+            if (name === "" || className === "") {
+                alert("Em vui lòng điền đầy đủ Họ tên và Lớp nhé!");
+                return;
+            }
+
+            studentInfo.name = name;
+            studentInfo.class = className;
+
+            switchScreen(screenStart, screenQuiz);
+            loadQuestion(0);
+        }
+
+        function switchScreen(fromScreen, toScreen) {
+            fromScreen.classList.remove('active');
+            setTimeout(() => {
+                toScreen.classList.add('active');
+            }, 100);
+        }
+
+        function triggerFadeAnimation() {
+            questionContainer.classList.remove('fade-content');
+            void questionContainer.offsetWidth; // trigger reflow
+            questionContainer.classList.add('fade-content');
+        }
+
+        function loadQuestion(index) {
+            currentQuestionIndex = index;
+            
+            // Update UI
+            triggerFadeAnimation();
+            questionText.innerHTML = quizData[index].q;
+            
+            // Re-render LaTeX if any exists
+            if (window.MathJax) {
+                MathJax.typesetPromise([questionText]).catch(function (err) {
+                    console.log('MathJax error: ' + err.message);
+                });
+            }
+
+            // Restore saved answer
+            answerInput.value = userAnswers[index];
+            answerInput.focus();
+
+            // Update Progress Bar (visual only)
+            const progressPercentage = ((index) / quizData.length) * 100;
+            progressBar.style.width = `${progressPercentage}%`;
+
+            // Button visibility
+            btnPrev.style.display = index === 0 ? 'none' : 'block';
+            
+            if (index === quizData.length - 1) {
+                btnNext.style.display = 'none';
+                btnSubmit.style.display = 'block';
+            } else {
+                btnNext.style.display = 'block';
+                btnSubmit.style.display = 'none';
+            }
+        }
+
+        function saveCurrentAnswer() {
+            userAnswers[currentQuestionIndex] = answerInput.value.trim();
+        }
+
+        function nextQuestion() {
+            saveCurrentAnswer();
+            if (currentQuestionIndex < quizData.length - 1) {
+                loadQuestion(currentQuestionIndex + 1);
+            }
+        }
+
+        function prevQuestion() {
+            saveCurrentAnswer();
+            if (currentQuestionIndex > 0) {
+                loadQuestion(currentQuestionIndex - 1);
+            }
+        }
+
+        function submitQuiz() {
+            saveCurrentAnswer();
+            
+            // Background Auto-grading (Silent)
+            calculateHiddenScore();
+
+            // URL CỦA GOOGLE APPS SCRIPT BẠN VỪA TẠO Ở BƯỚC 1
+            // (Hãy dán đường link URL của bạn vào trong cặp ngoặc kép bên dưới)
+            const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx8Rijk1rY0dTfrZ42lmA_5GFxXmnQM5vBGduPM9UOFdXr42A5fPuyVAtU3K7Kj4FTV/exec";
+
+            // Hiển thị trạng thái đang xử lý để học sinh không bấm 2 lần
+            btnSubmit.innerText = "Đang nộp bài...";
+            btnSubmit.disabled = true;
+
+            // Đóng gói dữ liệu để gửi đi
+            const formData = new URLSearchParams();
+            formData.append('name', studentInfo.name);
+            formData.append('class', studentInfo.class);
+            formData.append('score', hiddenScore);
+            formData.append('answers', JSON.stringify(userAnswers));
+
+            // Nếu chưa thay link script thì dùng chế độ offline mặc định (test UI)
+            if (SCRIPT_URL === "THAY_URL_WEB_APP_CUA_BAN_VAO_DAY" || SCRIPT_URL === "") {
+                console.warn("Chưa cấu hình Google Sheet URL, đang chạy ở chế độ Offline.");
+                showResultScreen();
+                return;
+            }
+
+            // Gửi dữ liệu tới Google Sheets thông qua Fetch API
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                showResultScreen();
+            })
+            .catch(error => {
+                console.error("Lỗi:", error);
+                alert("Mạng chậm hoặc có lỗi xảy ra. Hãy thử nhấn nộp bài lại nhé!");
+                btnSubmit.innerText = "Nộp bài";
+                btnSubmit.disabled = false;
+            });
+        }
+
+        function showResultScreen() {
+            // Setup Result Screen
+            document.getElementById('result-user-name').innerText = `Chúc mừng em ${studentInfo.name} (Lớp ${studentInfo.class}) đã nộp bài thành công!`;
+            
+            // Complete progress bar
+            progressBar.style.width = '100%';
+
+            setTimeout(() => {
+                switchScreen(screenQuiz, screenResult);
+            }, 500);
+            
+            // Log for developer verification (Optional, can be removed)
+            console.log("Dữ liệu học sinh:", studentInfo);
+            console.log("Câu trả lời:", userAnswers);
+            console.log("Số câu đúng:", hiddenScore / 0.25, "/", quizData.length);
+            console.log("Điểm số ngầm:", hiddenScore, "/ 10");
+        }
+
+        function calculateHiddenScore() {
+            let correctCount = 0;
+            for (let i = 0; i < quizData.length; i++) {
+                const userAns = normalizeString(userAnswers[i]);
+                const correctAns = normalizeString(quizData[i].a);
+                
+                // Không nhập đáp án -> không có điểm
+                if (userAns.length === 0) {
+                    continue;
+                }
+
+                // Chấm điểm: Câu "tự luận" chỉ cần có nhập chữ là được điểm. Các câu khác kiểm tra từ khóa.
+                if (correctAns === "tự luận" || userAns.includes(correctAns) || (correctAns.includes(userAns) && userAns.length > 3)) {
+                    correctCount++;
+                }
+            }
+            
+            // Thang điểm 10: Mỗi câu đúng chính xác 0.25 điểm
+            hiddenScore = correctCount * 0.25;
+        }
+
+        function normalizeString(str) {
+            return str.toLowerCase().replace(/[\n\r]/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+
+        // Add Enter key support for input fields
+        inputName.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') inputClass.focus();
+        });
+        
+        inputClass.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') startQuiz();
+        });
+
+        answerInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                if (currentQuestionIndex < quizData.length - 1) {
+                    nextQuestion();
+                } else {
+                    submitQuiz();
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
